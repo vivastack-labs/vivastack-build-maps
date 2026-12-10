@@ -43,7 +43,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
       # 11.2：Actions のキャッシュを使わない（package-manager-cache: false）。この job は PR のコードを動かし、
       # その結果（dist-preview）を Token を持つ preview job が使うので、PR がキャッシュを汚して dist-preview を細工する経路を断つ
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -160,7 +160,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
       # 11.2：Token を使える job では、Actions のキャッシュを復元しない（package-manager-cache: false）。
       # 承認の要らない check の run が保存したキャッシュを、承認の後の Token が使える job で読むと、キャッシュ汚染の経路になる
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
@@ -211,7 +211,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
